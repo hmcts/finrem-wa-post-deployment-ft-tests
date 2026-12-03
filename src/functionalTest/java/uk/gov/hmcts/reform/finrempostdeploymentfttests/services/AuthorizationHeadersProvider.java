@@ -2,8 +2,6 @@ package uk.gov.hmcts.reform.finrempostdeploymentfttests.services;
 
 import io.restassured.http.Header;
 import io.restassured.http.Headers;
-import jakarta.annotation.PostConstruct;
-import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -109,7 +107,6 @@ public class AuthorizationHeadersProvider  implements AuthorizationHeaders {
         );
     }
 
-    @PreDestroy
     @Override
     public void cleanupTestUsers() {
         testUserAccounts.forEach((credentialsKey, userEmail) -> {
@@ -129,8 +126,7 @@ public class AuthorizationHeadersProvider  implements AuthorizationHeaders {
         });
     }
 
-    @PostConstruct
-    private void setupSystemUser() {
+    public void setupSystemUser() {
         String email = System.getenv("SYSTEMUPDATE_USERNAME");
         generateRoleAssignments(email, SYSTEM_USER_KEY);
         testUserAccounts.put(SYSTEM_USER_KEY, email);

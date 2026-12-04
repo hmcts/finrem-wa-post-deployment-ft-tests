@@ -1,5 +1,5 @@
 {
-  "description": "DFR-4606: When FR_orderRefusal is run and hearing to be listed or manual refusal reason entered is true, then the reviewRefusedOrder task is created, claimed and completed",
+  "description": "DFR-4606: When FR_orderRefusal is run and hearing to be listed in orderRefusal, then the reviewRefusedOrder task is created, claimed and completed",
   "enabled": true,
   "jurisdiction": "DIVORCE",
   "caseType": "FinancialRemedyMVP2",
@@ -45,7 +45,7 @@
                           "orderRefusal" : [
                             "Hearing fixed for first available date"
                           ],
-                          "orderRefusalOther" : "test1",
+                          "orderRefusalOther" : "",
                           "orderRefusalDocs" : {
                             "document_url" : "http://doc1",
                             "document_filename" : "doc1",

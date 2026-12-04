@@ -80,7 +80,7 @@
           "roleData": [
             {
               "key": "checkAndIssueApplication",
-              "numberOfRolesAvailable": 2,
+              "numberOfRolesAvailable": 3,
               "roles": [
                 {
                   "role_category": "CTSC",
@@ -114,6 +114,21 @@
                   ],
                   "authorisations": [
                     "SKILL:ABA2:CheckingApplications"
+                  ]
+                },
+                {
+                  "role_name": "task-supervisor",
+                  "permissions": [
+                    "Read",
+                    "Own",
+                    "Manage",
+                    "Execute",
+                    "Cancel",
+                    "Complete",
+                    "Claim",
+                    "Unclaim",
+                    "Assign",
+                    "Unassign"
                   ]
                 }
               ]

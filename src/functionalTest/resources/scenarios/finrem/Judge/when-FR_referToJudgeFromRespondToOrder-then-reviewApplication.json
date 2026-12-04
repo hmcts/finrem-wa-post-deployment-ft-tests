@@ -78,7 +78,7 @@
           "roleData": [
             {
               "key": "reviewApplication",
-              "numberOfRolesAvailable": 2,
+              "numberOfRolesAvailable": 3,
               "roles": [
                 {
                   "role_category": "JUDICIAL",
@@ -113,6 +113,21 @@
                   ],
                   "authorisations": [
                     "410"
+                  ]
+                },
+                {
+                  "role_name": "task-supervisor",
+                  "permissions": [
+                    "Read",
+                    "Own",
+                    "Manage",
+                    "Execute",
+                    "Cancel",
+                    "Complete",
+                    "Claim",
+                    "Unclaim",
+                    "Assign",
+                    "Unassign"
                   ]
                 }
               ]

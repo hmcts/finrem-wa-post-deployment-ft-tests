@@ -1,7 +1,7 @@
 #!groovy
 
 properties([
-  pipelineTriggers([cron('TZ=Europe/London\n00 17 * * 1-5')]),
+  pipelineTriggers([cron('TZ=Europe/London\n30 07 * * 1-5')]),
 ])
 
 @Library("Infrastructure")

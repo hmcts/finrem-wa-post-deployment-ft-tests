@@ -1,5 +1,5 @@
 {
-  "description": "DFR-4606: When FR_orderRefusal is run and hearing to be listed or manual refusal reason entered is true, then the reviewRefusedOrder task is created, claimed and completed",
+  "description": "DFR-4606: When FR_orderRefusal is run and hearing to be listed in orderRefusalV2, then the reviewRefusedOrder task is created, claimed and completed",
   "enabled": true,
   "jurisdiction": "DIVORCE",
   "caseType": "FinancialRemedyMVP2",
@@ -42,10 +42,9 @@
                       {
                         "value" : {
                           "orderRefusalAfterText" : "testAfterText",
-                          "orderRefusal" : [
+                          "orderRefusalV2" : [
                             "Hearing fixed for first available date"
                           ],
-                          "orderRefusalOther" : "test1",
                           "orderRefusalDocs" : {
                             "document_url" : "http://doc1",
                             "document_filename" : "doc1",
@@ -78,7 +77,6 @@
               "tasks": [
                 {
                   "task_state": "unassigned",
-                  "task_system": "SELF",
                   "test_meta_data": [
                     {
                       "key": "role_data_reference",
@@ -89,13 +87,8 @@
                   "name": "Review Refused Order",
                   "description": "[List For Hearing](/cases/case-details/${[CASE_REFERENCE]}/trigger/FR_listForHearing/FR_listForHearing1)<br>[Send Order](/cases/case-details/${[CASE_REFERENCE]}/trigger/FR_sendOrder/FR_sendOrder)",
                   "task_title" : "Review Refused Order",
-                  "jurisdiction" : "DIVORCE",
-                  "case_category" : "FR Consented",
-                  "case_name" : "Baggins vs Gollum",
-                  "case_management_category" : "FR Consented",
                   "work_type_id" : "hearing_work",
-                  "role_category" : "CTSC",
-                  "case_type_id" : "FinancialRemedyMVP2"
+                  "role_category" : "CTSC"
                 }
               ]
             }
@@ -103,7 +96,7 @@
           "roleData": [
             {
               "key": "reviewRefusedOrder",
-              "numberOfRolesAvailable": 2,
+              "numberOfRolesAvailable": 3,
               "roles": [
                 {
                   "role_category": "CTSC",
@@ -138,6 +131,21 @@
                   "authorisations": [
                     "SKILL:ABA2:CheckRefusedOrder"
                   ]
+                },
+                {
+                  "role_name": "task-supervisor",
+                  "permissions": [
+                    "Read",
+                    "Own",
+                    "Manage",
+                    "Execute",
+                    "Cancel",
+                    "Complete",
+                    "Claim",
+                    "Unclaim",
+                    "Assign",
+                    "Unassign"
+                  ]
                 }
               ]
             }
@@ -167,7 +175,6 @@
               "tasks": [
                 {
                   "task_state": "assigned",
-                  "task_system": "SELF",
                   "test_meta_data": [
                     {
                       "key": "role_data_reference",

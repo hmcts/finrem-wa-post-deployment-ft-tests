@@ -12,7 +12,6 @@ import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.TestInstance;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +21,6 @@ import org.springframework.core.env.AbstractEnvironment;
 import org.springframework.core.env.EnumerablePropertySource;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.MutablePropertySources;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.util.StopWatch;
 import uk.gov.hmcts.reform.finrempostdeploymentfttests.domain.TestRequestType;
 import uk.gov.hmcts.reform.finrempostdeploymentfttests.domain.TestScenario;
@@ -70,7 +68,6 @@ import static uk.gov.hmcts.reform.finrempostdeploymentfttests.util.MapValueExtra
 import static uk.gov.hmcts.reform.finrempostdeploymentfttests.util.MapValueExtractor.extractOrThrow;
 
 @Slf4j
-@ExtendWith(SpringExtension.class)
 @SpringBootTest(classes = Application.class)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class ScenarioRunnerTest extends SpringBootFunctionalBaseTest {
@@ -123,6 +120,7 @@ public class ScenarioRunnerTest extends SpringBootFunctionalBaseTest {
 
     @BeforeAll
     public void beforeAll() throws Exception {
+        authorizationHeadersProvider.setupSystemUser();
         stopWatch = new StopWatch();
         stopWatch.start();
         loadPropertiesIntoMapValueExpander();
@@ -149,6 +147,7 @@ public class ScenarioRunnerTest extends SpringBootFunctionalBaseTest {
         StringBuilder sb = new StringBuilder();
         passedScenarios.forEach(scenario -> sb.append("\n").append(scenario));
         Logger.say(SUMMARY_SCENARIOS_RAN, sb.toString());
+        authorizationHeadersProvider.cleanupTestUsers();
     }
 
     @ParameterizedTest(name = "{index} {0}")

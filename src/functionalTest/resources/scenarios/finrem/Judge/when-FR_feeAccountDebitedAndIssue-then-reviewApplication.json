@@ -78,7 +78,7 @@
           "roleData": [
             {
               "key": "reviewApplication",
-              "numberOfRolesAvailable": 2,
+              "numberOfRolesAvailable": 3,
               "roles": [
                 {
                   "role_category": "JUDICIAL",

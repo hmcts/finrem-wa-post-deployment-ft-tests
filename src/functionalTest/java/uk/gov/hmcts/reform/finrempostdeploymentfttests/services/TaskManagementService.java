@@ -112,7 +112,9 @@ public class TaskManagementService {
         int expectedRoles = MapValueExtractor.extractOrDefault(
             roleDataMap, "numberOfRolesAvailable", 4);
 
-        result.then().assertThat()
+        result.then()
+            .log().ifValidationFails()
+            .assertThat()
             .statusCode(expectedStatus)
             .contentType(APPLICATION_JSON_VALUE)
             .body("roles.size()", is(expectedRoles));
